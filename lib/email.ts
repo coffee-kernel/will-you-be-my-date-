@@ -18,7 +18,7 @@ function labelFor(stepId: string, value?: string) {
  */
 export async function sendNotificationEmail(entry: DateResponse): Promise<void> {
   const gmailUser = process.env.GMAIL_USER;
-  const gmailAppPassword = process.env.GMAIL_APP_PASSWORD;
+  const gmailAppPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
   const notifyTo = process.env.NOTIFY_EMAIL || gmailUser;
 
   if (!gmailUser || !gmailAppPassword || !notifyTo) {

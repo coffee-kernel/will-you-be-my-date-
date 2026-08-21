@@ -14,6 +14,9 @@
 # env files
 .env
 .env*.local
+# Keep the safe template tracked; never commit real environment files.
+.env.*
+!.env.example
 
 # misc
 .DS_Store
