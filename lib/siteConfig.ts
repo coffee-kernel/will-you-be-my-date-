@@ -88,9 +88,9 @@ export const siteConfig = {
   reviewSubtitle: "Double-check everything, then make it official.",
   confirmButtonLabel: "Confirm Our Date 💌",
 
-  successTitle: "She/He said yes! 🎉",
+  successTitle: "She said YES! 🎉",
   successSubtitle:
-    "Thank you for saying yes — I already can't wait for this. See you soon 💜",
+    "Thank you for saying yes — I already can't wait for this. See you soon! 💜",
 
   addToCalendarLabel: "Add to Calendar",
 

@@ -33,7 +33,7 @@ export default function HomePage() {
 
   // --- "No" button dodge mechanic ---
   const containerRef = useRef<HTMLDivElement>(null);
-  const [noPos, setNoPos] = useState({ top: 55, left: 64 });
+  const [noPos, setNoPos] = useState({ top: 65, left: 64 });
   const [noHits, setNoHits] = useState(0);
 
   const noCaption =
@@ -156,7 +156,7 @@ export default function HomePage() {
               onClick={handleYes}
               className="absolute rounded-full bg-white text-grape font-bold px-6 py-3 shadow-lg transition-transform duration-200 hover:brightness-95"
               style={{
-                top: "58%",
+                top: "65%",
                 left: "36%",
                 transform: `translate(-50%, -50%) scale(${yesScale})`,
               }}
