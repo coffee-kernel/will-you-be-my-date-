@@ -10,3 +10,73 @@ body {
 body {
   font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
+
+@media (max-width: 640px) {
+  main {
+    min-height: 100dvh;
+    padding: max(1.25rem, env(safe-area-inset-top))
+      max(1rem, env(safe-area-inset-right))
+      max(1.25rem, env(safe-area-inset-bottom))
+      max(1rem, env(safe-area-inset-left));
+    align-items: flex-start;
+  }
+
+  main > div {
+    max-width: 100%;
+    padding-top: 1rem;
+  }
+
+  main > div > .relative.h-80 {
+    height: 25rem;
+    padding: 2rem 1rem 1rem;
+  }
+
+  main > div > [class*="rounded-3xl"] {
+    padding: 1.25rem;
+  }
+
+  main h1 {
+    max-width: 18rem;
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  main h2 {
+    line-height: 1.3;
+  }
+
+  main input,
+  main textarea {
+    min-height: 2.75rem;
+    font-size: 16px;
+  }
+
+  main textarea {
+    min-height: 6rem;
+  }
+
+  main button {
+    min-height: 2.75rem;
+    touch-action: manipulation;
+  }
+
+  main > div > [class*="rounded-3xl"] > .flex.justify-between {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  main > div > [class*="rounded-3xl"] > .flex.justify-between > button:last-child {
+    margin-left: auto;
+  }
+
+  main li.flex.justify-between {
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  main li.flex.justify-between > span:last-child {
+    max-width: 62%;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+}
