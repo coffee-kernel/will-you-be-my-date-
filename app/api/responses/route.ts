@@ -1,9 +1,9 @@
+import { randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { saveResponse, listResponses } from "@/lib/store";
 import { sendNotificationEmail } from "@/lib/email";
+import type { DateResponse } from "@/lib/store";
 
-// This route touches the filesystem (local fallback) so it must run on
-// Node.js, not the Edge runtime.
+// Nodemailer requires the Node.js runtime, not the Edge runtime.
 export const runtime = "nodejs";
 
 export async function POST(req: NextRequest) {
@@ -30,23 +30,18 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const saved = await saveResponse({ dateType, cuisine, dessert, date, time, note });
+  const saved: DateResponse = {
+    id: randomUUID(),
+    submittedAt: new Date().toISOString(),
+    dateType,
+    cuisine,
+    dessert,
+    date,
+    time,
+    note,
+  };
 
-  // Fire-and-forget: email notification failures must never block a
-  // successful save, so this is intentionally not awaited-then-thrown.
   await sendNotificationEmail(saved);
 
   return NextResponse.json({ ok: true, response: saved }, { status: 201 });
-}
-
-export async function GET(req: NextRequest) {
-  const key = req.headers.get("x-admin-key");
-  const expected = process.env.ADMIN_SECRET;
-
-  if (!expected || key !== expected) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
-  const items = await listResponses();
-  return NextResponse.json({ items });
 }
